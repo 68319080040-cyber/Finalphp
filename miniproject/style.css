@@ -1,0 +1,215 @@
+/* --- 1. Global Reset & Base Styles --- */
+*, *::before, *::after {
+    box-sizing: border-box; 
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --p-dark: #1d1d1f;      /* Text Color */
+    --p-gray: #f5f5f7;      /* Background Color */
+    --p-accent: #0071e3;    /* Primary Brand Color */
+    --p-accent-hover: #0077ed;
+    --header-h: 70px;       
+    --font-main: 'Plus Jakarta Sans', 'Anuphan', sans-serif;
+    --container-width: 1200px;
+}
+
+html {
+    scroll-behavior: smooth; /* เลื่อนหน้าแบบนุ่มนวล */
+}
+
+body { 
+    background-color: #ffffff;
+    color: var(--p-dark); 
+    font-family: var(--font-main);
+    overflow-x: hidden; 
+    -webkit-font-smoothing: antialiased; 
+    line-height: 1.5;
+}
+
+/* ป้องกันรูปภาพล้นกรอบ */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* --- 2. Utility Classes --- */
+.container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- 3. Header Glassmorphism --- */
+header {
+    background: rgba(255, 255, 255, 0.8); /* ปรับความโปร่งแสงให้พอดี */
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    height: var(--header-h);
+    position: fixed;
+    top: 0; 
+    left: 0; 
+    right: 0;
+    z-index: 1000; /* ดันให้สูงกว่าทุกอย่าง */
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+/* จัด Layout ข้างใน Header */
+.header-inner {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+/* Logo Style */
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--p-dark);
+    text-decoration: none;
+    letter-spacing: -1px;
+}
+
+/* Nav Menu Style (เบื้องต้น) */
+.nav-menu {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-link {
+    color: var(--p-dark);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-link:hover {
+    color: var(--p-accent);
+}
+
+/* --- 4. Main Wrapper --- */
+.main-wrapper {
+    margin-top: var(--header-h); 
+    position: relative;
+    z-index: 1;
+}
+
+/* --- 5. Hero Section / Slider --- */
+.hero-slider { 
+    position: relative; 
+    min-height: calc(100vh - var(--header-h)); 
+    width: 100%; 
+    overflow: hidden; 
+    background: var(--p-gray);
+    /* เพิ่ม Gradient จางๆ ให้ดูมีมิติแบบ Apple */
+    background: radial-gradient(circle at 50% 50%, #ffffff 0%, #f5f5f7 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-content { 
+    position: relative; 
+    z-index: 10; 
+    padding: 40px 20px;
+    width: 100%;
+    max-width: 1000px; 
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.hero-content h1 {
+    font-size: clamp(2.5rem, 5vw, 4.5rem); 
+    font-weight: 800;
+    letter-spacing: -0.03em; 
+    margin-bottom: 20px;
+    line-height: 1.1;
+    color: #1d1d1f;
+}
+
+.hero-content p {
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
+    color: #86868b;
+    max-width: 600px;
+    margin-bottom: 40px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+/* --- 6. Buttons --- */
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--p-dark); /* เปลี่ยนเป็นสีดำให้ดูพรีเมียม (หรือใช้ --p-accent ก็ได้) */
+    color: #fff;
+    padding: 14px 35px;
+    border-radius: 980px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0,0,0.5,1);
+    border: 1px solid transparent;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.btn-primary:hover {
+    background-color: #333; /* Hover สีเทาเข้ม */
+    transform: scale(1.03); 
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+/* --- 7. Animations --- */
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- 8. Responsive Design --- */
+@media (max-width: 768px) {
+    :root {
+        --header-h: 60px;
+    }
+    
+    .header-inner {
+        padding: 0 15px;
+    }
+
+    /* ซ่อนเมนูในมือถือ (ต้องไปทำ Hamburger Menu เพิ่มใน HTML/JS) */
+    .nav-menu {
+        display: none; 
+    }
+
+    .hero-content h1 {
+        margin-bottom: 15px;
+    }
+    
+    .hero-content p {
+        font-size: 1rem;
+        padding: 0 10px;
+        margin-bottom: 30px;
+    }
+
+    .btn-primary {
+        width: 100%; /* ปุ่มเต็มจอในมือถือ */
+        max-width: 300px;
+    }
+}
